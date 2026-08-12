@@ -1,0 +1,16 @@
+{
+  "name": "ADHD Command Center - Zentinel",
+  "short_name": "Zentinel ADHD",
+  "description": "Mobile-first ADHD command center with tasks, sprints, reminders, wins, and stress reset.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

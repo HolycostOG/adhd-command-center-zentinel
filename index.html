@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1222">
+  <title>ADHD Command Center - Zentinel</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="update-banner" class="update-banner">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong>Update ready</strong>
+        <div id="update-message" class="sub" style="margin:2px 0 0;color:#dce9ff;">A newer version is available.</div>
+      </div>
+      <div class="row">
+        <button class="btn small secondary" id="update-later-btn">Later</button>
+        <button class="btn small" id="update-now-btn">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reminder-banner" class="reminder-banner">
+    <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <strong>Reminder</strong>
+        <div id="reminder-text" class="sub" style="margin:2px 0 0;color:#dce9ff;"></div>
+      </div>
+      <div class="row">
+        <button class="btn small secondary" id="snooze-10-btn">+10m</button>
+        <button class="btn small secondary" id="close-reminder-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="brand">ZENTINEL <span>ODIN</span></div>
+    <button id="open-settings-btn" class="icon-btn" aria-label="Open settings">Settings</button>
+  </header>
+
+  <main class="main">
+    <section class="panel active" id="panel-mission" data-panel="mission">
+      <h1>MISSION CONTROL</h1>
+      <p class="sub">Add tasks. Prioritize. Focus on one thing at a time.</p>
+
+      <div class="row">
+        <input id="task-input" class="input" placeholder="What needs to happen next?" maxlength="180">
+        <button id="add-task-btn" class="btn">Add</button>
+      </div>
+
+      <div id="focus-zone" class="card" style="margin-top:10px;"></div>
+
+      <div class="row wrap" style="margin-top:10px;">
+        <button id="sort-priority-btn" class="btn secondary">Sort Priority</button>
+        <button id="ai-priority-btn" class="btn secondary">AI Prioritize</button>
+      </div>
+
+      <div id="ai-priority-box" class="card" style="display:none;margin-top:10px;"></div>
+
+      <div id="task-list" class="list" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel" id="panel-sprint" data-panel="sprint">
+      <h1>SPRINT MODE</h1>
+      <p class="sub">Fast execution with recoverable breaks.</p>
+      <div class="card center">
+        <svg class="timer-ring" viewBox="0 0 240 240" aria-label="Sprint timer ring">
+          <circle cx="120" cy="120" r="100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="14"></circle>
+          <circle id="timer-progress" cx="120" cy="120" r="100" fill="none" stroke="#8a5cff" stroke-width="14" stroke-linecap="round" transform="rotate(-90 120 120)"></circle>
+        </svg>
+        <div id="timer-time" class="timer-time">25:00</div>
+        <div id="timer-state" class="timer-state">READY</div>
+        <div class="row wrap" style="justify-content:center;margin-bottom:10px;">
+          <button class="btn small secondary" id="sprint-minus-btn">Sprint -</button>
+          <span id="sprint-mins-label" class="badge p-medium">25 min</span>
+          <button class="btn small secondary" id="sprint-plus-btn">Sprint +</button>
+        </div>
+        <div class="row wrap" style="justify-content:center;margin-bottom:10px;">
+          <button class="btn small secondary" id="break-minus-btn">Break -</button>
+          <span id="break-mins-label" class="badge p-low">5 min</span>
+          <button class="btn small secondary" id="break-plus-btn">Break +</button>
+        </div>
+        <div class="row wrap" style="justify-content:center;">
+          <button id="start-sprint-btn" class="btn">Start Sprint</button>
+          <button id="pause-sprint-btn" class="btn secondary">Pause</button>
+          <button id="end-sprint-btn" class="btn secondary">End</button>
+          <button id="skip-break-btn" class="btn warning">Skip Break</button>
+        </div>
+        <p id="sprint-count" class="sub" style="margin-top:10px;">Sprints today: 0</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-dump" data-panel="dump">
+      <h1>BRAIN DUMP</h1>
+      <p class="sub">Get it out of your head. These are thoughts, not obligations.</p>
+      <div class="card stack">
+        <textarea id="dump-input" class="textarea" placeholder="Type the noise here..."></textarea>
+        <div class="row wrap">
+          <button id="capture-dump-btn" class="btn">Capture It</button>
+          <button id="ai-sort-btn" class="btn secondary">AI Sort</button>
+        </div>
+      </div>
+      <div id="ai-sort-box" class="card" style="display:none;margin-top:10px;"></div>
+      <div id="dump-list" class="list" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel" id="panel-wins" data-panel="wins">
+      <h1>YOUR WIN LOG</h1>
+      <p class="sub">Own every finished thing. Proof beats self-doubt.</p>
+      <div class="card stack">
+        <div class="row">
+          <input id="win-input" class="input" placeholder="Log a win..." maxlength="180">
+          <button id="add-win-btn" class="btn">Log</button>
+        </div>
+        <div class="row wrap">
+          <span id="win-count" class="badge p-low">0 wins</span>
+          <button id="ai-pattern-btn" class="btn secondary">AI Pattern Check</button>
+        </div>
+      </div>
+      <div id="ai-pattern-box" class="card" style="display:none;margin-top:10px;"></div>
+      <div id="win-list" class="list" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="panel" id="panel-reset" data-panel="reset">
+      <h1>STRESS RESET</h1>
+      <p class="sub">Reset your body, then make the next decision.</p>
+      <div class="card">
+        <div class="row wrap" style="justify-content:center;">
+          <button class="btn small secondary" data-breath="478">4-7-8</button>
+          <button class="btn small secondary" data-breath="box">Box</button>
+          <button class="btn small secondary" data-breath="44">Quick 4-4</button>
+          <button class="btn small danger" id="stop-breath-btn">Stop</button>
+        </div>
+        <div id="breath-circle" class="breath-circle">
+          <div>
+            <strong id="breath-phase">Ready</strong>
+            <div id="breath-count" class="sub" style="margin:4px 0 0;">Tap a mode</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:10px;">
+        <h1 style="font-size:1rem;color:#ffd08a;margin:0 0 8px;">FEAR CHECK</h1>
+        <div class="row wrap">
+          <button class="btn warning" data-fear="self-sabotage">I'M SELF-SABOTAGING</button>
+          <button class="btn warning" data-fear="avoidance">I'M AVOIDING</button>
+          <button class="btn warning" data-fear="overwhelm">I'M OVERWHELMED</button>
+        </div>
+        <div id="fear-result" class="sub" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card" style="margin-top:10px;">
+        <h1 style="font-size:1rem;margin:0 0 6px;">Daily Affirmation</h1>
+        <div id="affirmation-text" class="sub" style="margin:0;color:#dce9ff;"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary tabs">
+    <button class="nav-btn active" data-tab="mission"><span>M</span><span>Mission</span></button>
+    <button class="nav-btn" data-tab="sprint"><span>S</span><span>Sprint</span></button>
+    <button class="nav-btn" data-tab="dump"><span>D</span><span>Dump</span></button>
+    <button class="nav-btn" data-tab="wins"><span>W</span><span>Wins</span></button>
+    <button class="nav-btn" data-tab="reset"><span>R</span><span>Reset</span></button>
+  </nav>
+
+  <div id="settings-overlay" class="settings-overlay" style="display:none;">
+    <div class="settings-backdrop" id="settings-close-backdrop"></div>
+    <div class="settings-panel">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <h1 style="margin:0;">Settings</h1>
+        <button id="close-settings-btn" class="btn small secondary">Close</button>
+      </div>
+
+      <div class="card" style="margin-top:10px;">
+        <h1 style="font-size:1rem;margin:0 0 8px;">AI Provider</h1>
+        <div class="row wrap">
+          <button class="btn small secondary ai-mode" data-mode="auto">Auto</button>
+          <button class="btn small secondary ai-mode" data-mode="ollama">Ollama</button>
+          <button class="btn small secondary ai-mode" data-mode="cloud">Cloud</button>
+        </div>
+        <div class="hr"></div>
+        <label class="sub">Ollama URL</label>
+        <input id="ai-ollama-url" class="input" value="http://localhost:11434">
+        <label class="sub">Ollama Model</label>
+        <input id="ai-ollama-model" class="input" value="llama3.1:8b">
+        <label class="sub">Cloud URL</label>
+        <input id="ai-cloud-url" class="input" value="https://api.groq.com/openai/v1">
+        <label class="sub">Cloud API Key</label>
+        <input id="ai-cloud-key" class="input" type="password" placeholder="sk-...">
+        <label class="sub">Cloud Model</label>
+        <input id="ai-cloud-model" class="input" value="llama-3.3-70b-versatile">
+        <div class="row wrap" style="margin-top:10px;">
+          <button id="save-ai-btn" class="btn">Save</button>
+          <button id="test-ai-btn" class="btn secondary">Test Connection</button>
+        </div>
+        <div id="ai-test-result" class="sub" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card" style="margin-top:10px;">
+        <h1 style="font-size:1rem;margin:0 0 8px;">Data Sync</h1>
+        <div class="row wrap">
+          <button id="export-data-btn" class="btn secondary">Export</button>
+          <button id="import-data-btn" class="btn secondary">Import</button>
+        </div>
+        <textarea id="data-io" class="textarea" placeholder="Export output appears here, or paste JSON to import." style="margin-top:8px;"></textarea>
+      </div>
+
+      <div class="card" style="margin-top:10px;">
+        <h1 style="font-size:1rem;margin:0 0 8px;">Version</h1>
+        <div id="version-status" class="sub">Checking...</div>
+        <div class="row wrap">
+          <button id="manual-version-check-btn" class="btn secondary">Check for Updates</button>
+          <button id="download-html-btn" class="btn secondary">Download HTML</button>
+        </div>
+        <div class="sub" style="margin-top:8px;">
+          iOS: Share -> Add to Home Screen. Android: Menu -> Add to Home screen.
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:10px;">
+        <h1 style="font-size:1rem;margin:0 0 8px;color:#ffb9c3;">Danger Zone</h1>
+        <button id="clear-data-btn" class="btn danger">Clear All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="win-modal" class="settings-overlay" style="display:none;">
+    <div class="settings-backdrop" id="win-close-backdrop"></div>
+    <div class="settings-panel" style="top:auto;height:55%;border-top:1px solid var(--line);padding-top:18px;">
+      <h1 style="margin-top:0;">Mission Complete</h1>
+      <p id="win-modal-text" class="sub" style="color:#dce9ff;"></p>
+      <button id="close-win-modal-btn" class="btn">Back to Mission</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
